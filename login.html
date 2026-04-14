@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Cadastro - FormaPro</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1e1b4b 100%);
+        }
+        .auth-card {
+            max-width: 900px;
+            width: 100%;
+            background-color: var(--dark-card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+        }
+        .nav-pills .nav-link {
+            color: var(--text-muted);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .nav-pills .nav-link.active {
+            background-color: rgba(79, 70, 229, 0.2);
+            color: var(--primary-color) !important;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container p-3">
+        <div class="auth-card d-flex flex-column flex-md-row">
+            
+            <!-- Left Branding Side -->
+            <div class="p-5 d-flex flex-column justify-content-center text-center bg-primary-custom text-white w-100" style="flex: 1; position: relative; overflow: hidden;">
+                <div style="position: absolute; top: -50px; left: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+                <div style="position: absolute; bottom: -50px; right: -50px; width: 300px; height: 300px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
+                
+                <h1 class="fw-bolder mb-3" style="font-size: 3rem; letter-spacing: -1px; position:relative; z-index:1;">FormaPro</h1>
+                <p class="lead position-relative z-1 mb-4">A excelência acadêmica e a inovação tecnológica no alcance das suas mãos.</p>
+                <a href="index.html" class="btn btn-outline-light d-inline-block align-self-center position-relative z-1" style="border-radius: 20px;">Voltar à Home</a>
+            </div>
+
+            <!-- Right Forms Side -->
+            <div class="p-5 w-100" style="flex: 1;">
+                
+                <!-- Alert Area -->
+                <div id="alert-container"></div>
+
+                <ul class="nav nav-pills nav-justified mb-4" id="authTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active w-100" id="login-tab" data-bs-toggle="pill" data-bs-target="#pills-login" type="button" role="tab" >Entrar</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link w-100" id="register-tab" data-bs-toggle="pill" data-bs-target="#pills-register" type="button" role="tab">Cadastrar</button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="pills-tabContent">
+                    
+                    <!-- LOGIN FORM -->
+                    <div class="tab-pane fade show active" id="pills-login" role="tabpanel">
+                        <div class="text-center mb-4">
+                            <h3 class="fw-bold">Bem-vindo(a) de volta!</h3>
+                            <p class="text-muted small">Acesse minicurso de demonstração padrão como `admin@formapro.com`(admin123) ou `aluno@formapro.com`(aluno123).</p>
+                        </div>
+                        <form id="form-login">
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="login-email" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Senha</label>
+                                <input type="password" class="form-control" id="login-senha" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-2">Acessar Plataforma</button>
+                        </form>
+                    </div>
+
+                    <!-- REGISTER FORM -->
+                    <div class="tab-pane fade" id="pills-register" role="tabpanel">
+                        <div class="text-center mb-4">
+                            <h3 class="fw-bold">Crie sua Conta</h3>
+                            <p class="text-muted small">Preencha os dados e escolha seu perfil</p>
+                        </div>
+                        <form id="form-register">
+                            <div class="mb-3">
+                                <label class="form-label">Nome Completo</label>
+                                <input type="text" class="form-control" id="reg-nome" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="reg-email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Senha</label>
+                                <input type="password" class="form-control" id="reg-senha" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Você é:</label>
+                                <select class="form-select" id="reg-role" required>
+                                    <option value="student">Estudante (Fazer Cursos)</option>
+                                    <option value="admin">Administrador (Gerir Plataforma)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-secondary w-100 py-2">Realizar Cadastro</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/models/Entities.js"></script>
+    <script src="assets/js/database/StorageService.js"></script>
+    <script src="assets/js/controllers/AuthController.js"></script>
+</body>
+</html>

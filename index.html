@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormaPro - Plataforma de Cursos Online</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Forma<span>Pro</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#cursos">Cursos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#planos">Planos</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="login.html" class="btn btn-outline-primary me-2">Entrar</a>
+                    <a href="login.html" class="btn btn-primary">Começar Agora</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="hero-bg-gradient"></div>
+        <div class="container position-relative z-1">
+            <h1 class="display-4 fw-bold mb-4">Desenvolva Habilidades Para o Futuro</h1>
+            <p class="lead text-muted mb-5 mx-auto" style="max-width: 600px;">
+                Cursos de alta qualidade de Programação e Design ministrados por especialistas da indústria. Aprenda, pratique e conquiste seus objetivos.
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#cursos" class="btn btn-primary btn-lg">Explorar Cursos</a>
+                <a href="login.html" class="btn btn-secondary btn-lg">Assine Já</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cursos Destaque -->
+    <section id="cursos" class="py-5" style="background-color: rgba(0,0,0,0.2);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Nossos Cursos</h2>
+                <p class="text-muted">Explore opções em alta demanda e comece sua jornada.</p>
+            </div>
+            <div class="row g-4" id="cursos-container">
+                <!-- Cursos renderizados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Planos de Assinatura -->
+    <section id="planos" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Escolha Seu Plano</h2>
+                <p class="text-muted">Acesso ilimitado ou sob medida para suas necessidades.</p>
+            </div>
+            <div class="row g-4 justify-content-center" id="planos-container">
+                <!-- Planos renderizados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 text-center mt-5" style="border-top: 1px solid var(--border-color);">
+        <div class="container">
+            <p class="text-muted mb-0">&copy; 2026 FormaPro. Todos os direitos reservados. (LAB03 MVC/LocalStorage)</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Core MVC Scripts -->
+    <script src="assets/js/models/Entities.js"></script>
+    <script src="assets/js/database/StorageService.js"></script>
+    
+    <!-- Controller for Index -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCursos();
+            renderPlanos();
+        });
+
+        function renderCursos() {
+            const container = document.getElementById('cursos-container');
+            const cursos = StorageService.getAll('Cursos');
+            const categorias = StorageService.getAll('Categorias');
+            
+            if (cursos.length === 0) {
+                container.innerHTML = '<p class="text-center text-muted">Ainda não há cursos disponíveis.</p>';
+                return;
+            }
+
+            let html = '';
+            // Limita a 3 cursos na home
+            cursos.slice(0, 3).forEach(curso => {
+                const cat = categorias.find(c => c.ID_Categoria == curso.ID_Categoria);
+                const categoryName = cat ? cat.Nome : 'Geral';
+
+                html += `
+                <div class="col-md-4">
+                    <div class="card card-custom h-100">
+                        <img src="${curso.ImgUrl}" class="card-img-top" alt="${curso.Titulo}" style="height: 200px; object-fit: cover; border-top-left-radius: 16px; border-top-right-radius: 16px;">
+                        <div class="card-body">
+                            <span class="badge bg-primary-custom mb-2">${categoryName}</span>
+                            <span class="badge bg-secondary mb-2">${curso.Nivel}</span>
+                            <h5 class="card-title">${curso.Titulo}</h5>
+                            <p class="card-text small">${curso.Descricao.substring(0, 80)}...</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pb-3">
+                            <a href="login.html" class="btn btn-outline-primary w-100">Acessar Curso</a>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderPlanos() {
+            const container = document.getElementById('planos-container');
+            const planos = StorageService.getAll('Planos');
+            
+            let html = '';
+            planos.forEach(plano => {
+                html += `
+                <div class="col-md-4">
+                    <div class="card card-custom h-100 text-center p-4">
+                        <h4 class="fw-bold mb-3">${plano.Nome}</h4>
+                        <h2 class="display-5 fw-bolder text-primary-custom mb-3">R$ ${plano.Preco.toFixed(2)}<span class="fs-6 text-muted">/${plano.DuracaoMeses == 1 ? 'mês' : plano.DuracaoMeses + ' meses'}</span></h2>
+                        <p class="text-muted mb-4">${plano.Descricao}</p>
+                        <a href="checkout.html?plano=${plano.ID_Plano}" class="btn btn-primary btn-lg w-100 mt-auto">Selecionar Plano</a>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

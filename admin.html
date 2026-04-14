@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Administrativo - FormaPro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="admin.html">Forma<span>Pro</span> Admin</a>
+            <div class="d-flex align-items-center">
+                <span class="text-muted me-3" id="admin-name">Olá, Admin</span>
+                <button class="btn btn-outline-danger btn-sm" id="btn-logout">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4 px-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2">
+                <div class="list-group list-group-flush rounded-3 border" style="background-color: var(--dark-card); border-color: var(--border-color)!important;">
+                    <a href="#cursos-tab" class="list-group-item list-group-item-action active bg-primary-custom text-white border-0" data-bs-toggle="list">
+                        <i class="bi bi-camera-video"></i> Gestão de Cursos
+                    </a>
+                    <a href="#categorias-tab" class="list-group-item list-group-item-action bg-transparent text-white border-0" data-bs-toggle="list">
+                        <i class="bi bi-tags"></i> Categorias
+                    </a>
+                    <a href="#trilhas-tab" class="list-group-item list-group-item-action bg-transparent text-white border-0" data-bs-toggle="list">
+                        <i class="bi bi-map"></i> Trilhas
+                    </a>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="col-md-10">
+                <div class="tab-content">
+                    
+                    <!-- Aba Cursos -->
+                    <div class="tab-pane fade show active" id="cursos-tab">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Cursos Cadastrados</h2>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#cursoModal"><i class="bi bi-plus"></i> Novo Curso</button>
+                        </div>
+                        <div class="card card-custom p-0 overflow-hidden">
+                            <table class="table table-dark table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Título</th>
+                                        <th>Categoria</th>
+                                        <th>Nível</th>
+                                        <th>Ações (Montador)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-cursos">
+                                    <!-- Preenchido via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Aba Categorias -->
+                    <div class="tab-pane fade" id="categorias-tab">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Categorias</h2>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#categoriaModal"><i class="bi bi-plus"></i> Nova Categoria</button>
+                        </div>
+                        <div class="card card-custom p-0 overflow-hidden">
+                            <table class="table table-dark table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nome</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-categorias"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Aba Trilhas -->
+                    <div class="tab-pane fade" id="trilhas-tab">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Trilhas de Aprendizagem</h2>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#trilhaModal"><i class="bi bi-plus"></i> Nova Trilha</button>
+                        </div>
+                        <div class="card card-custom p-0 overflow-hidden">
+                            <table class="table table-dark table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Título</th>
+                                        <th>Categoria Relacionada</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-trilhas"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal Curso -->
+    <div class="modal fade" id="cursoModal" tabindex="-1" data-bs-theme="dark">
+        <div class="modal-dialog">
+            <form class="modal-content text-white" style="background-color: var(--dark-card);" id="form-curso">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title">Cadastrar Novo Curso</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Título do Curso</label>
+                        <input type="text" class="form-control" id="c-titulo" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descrição</label>
+                        <textarea class="form-control" id="c-desc" rows="3" required></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Categoria</label>
+                            <select class="form-select" id="c-categoria" required></select>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Nível</label>
+                            <select class="form-select" id="c-nivel" required>
+                                <option value="Iniciante">Iniciante</option>
+                                <option value="Intermediário">Intermediário</option>
+                                <option value="Avançado">Avançado</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">URL da Imagem (Opcional)</label>
+                        <input type="url" class="form-control" id="c-img" placeholder="https://...">
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="submit" class="btn btn-primary w-100">Salvar Curso</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Categoria -->
+    <div class="modal fade" id="categoriaModal" tabindex="-1" data-bs-theme="dark">
+        <div class="modal-dialog">
+            <form class="modal-content text-white" style="background-color: var(--dark-card);" id="form-categoria">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title">Cadastrar Nova Categoria</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Nome da Categoria</label>
+                        <input type="text" class="form-control" id="cat-nome" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descrição</label>
+                        <textarea class="form-control" id="cat-desc" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="submit" class="btn btn-primary w-100">Salvar Categoria</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Trilha -->
+    <div class="modal fade" id="trilhaModal" tabindex="-1" data-bs-theme="dark">
+        <div class="modal-dialog">
+            <form class="modal-content text-white" style="background-color: var(--dark-card);" id="form-trilha">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title">Cadastrar Nova Trilha</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Título da Trilha</label>
+                        <input type="text" class="form-control" id="t-titulo" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Categoria Alvo</label>
+                        <select class="form-select" id="t-categoria" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descrição</label>
+                        <textarea class="form-control" id="t-desc" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="submit" class="btn btn-primary w-100">Salvar Trilha</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/models/Entities.js"></script>
+    <script src="assets/js/database/StorageService.js"></script>
+    <script src="assets/js/controllers/AdminController.js"></script>
+</body>
+</html>
