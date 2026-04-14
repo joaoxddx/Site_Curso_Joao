@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -9,7 +9,7 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/estilo.css">
 </head>
 <body>
 
@@ -88,8 +88,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
     <!-- Core MVC Scripts -->
-    <script src="assets/js/models/Entities.js"></script>
-    <script src="assets/js/database/StorageService.js"></script>
+    <script src="assets/js/models/Entidades.js"></script>
+    <script src="assets/js/database/ServicoArmazenamento.js"></script>
     
     <!-- Controller for Index -->
     <script>
@@ -100,8 +100,8 @@
 
         function renderCursos() {
             const container = document.getElementById('cursos-container');
-            const cursos = StorageService.getAll('Cursos');
-            const categorias = StorageService.getAll('Categorias');
+            const cursos = ServicoArmazenamento.getAll('Cursos');
+            const categorias = ServicoArmazenamento.getAll('Categorias');
             
             if (cursos.length === 0) {
                 container.innerHTML = '<p class="text-center text-muted">Ainda não há cursos disponíveis.</p>';
@@ -135,7 +135,7 @@
 
         function renderPlanos() {
             const container = document.getElementById('planos-container');
-            const planos = StorageService.getAll('Planos');
+            const planos = ServicoArmazenamento.getAll('Planos');
             
             let html = '';
             planos.forEach(plano => {
@@ -145,7 +145,7 @@
                         <h4 class="fw-bold mb-3">${plano.Nome}</h4>
                         <h2 class="display-5 fw-bolder text-primary-custom mb-3">R$ ${plano.Preco.toFixed(2)}<span class="fs-6 text-muted">/${plano.DuracaoMeses == 1 ? 'mês' : plano.DuracaoMeses + ' meses'}</span></h2>
                         <p class="text-muted mb-4">${plano.Descricao}</p>
-                        <a href="checkout.html?plano=${plano.ID_Plano}" class="btn btn-primary btn-lg w-100 mt-auto">Selecionar Plano</a>
+                        <a href="pagamento.html?plano=${plano.ID_Plano}" class="btn btn-primary btn-lg w-100 mt-auto">Selecionar Plano</a>
                     </div>
                 </div>`;
             });

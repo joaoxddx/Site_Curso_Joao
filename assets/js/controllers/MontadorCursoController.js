@@ -1,12 +1,12 @@
-// assets/js/controllers/CourseBuilderController.js
+﻿// assets/js/controllers/MontadorCursoController.js
 
-class CourseBuilderController {
+class MontadorCursoController {
     constructor() {
         this.cursoId = new URLSearchParams(window.location.search).get('id');
         this.checkAuth();
         
         if (!this.cursoId) {
-            window.location.href = 'admin.html';
+            window.location.href = 'administracao.html';
             return;
         }
 
@@ -23,7 +23,7 @@ class CourseBuilderController {
         }
         const user = JSON.parse(currentUserJson);
         if (user.Role !== 'admin') {
-            window.location.href = 'dashboard.html';
+            window.location.href = 'painel_aluno.html';
         }
     }
 
@@ -46,7 +46,7 @@ class CourseBuilderController {
     }
 
     loadCourseData() {
-        const curso = StorageService.getById('Cursos', 'ID_Curso', this.cursoId);
+        const curso = ServicoArmazenamento.getById('Cursos', 'ID_Curso', this.cursoId);
         if (!curso) {
             this.modulosContainer.innerHTML = '<div class="alert alert-danger">Curso não encontrado.</div>';
             return;
@@ -57,8 +57,8 @@ class CourseBuilderController {
     }
 
     renderGradeCurricular() {
-        const modulos = StorageService.getByProperty('Modulos', 'ID_Curso', this.cursoId).sort((a,b) => a.Ordem - b.Ordem);
-        const aulasCompletas = StorageService.getAll('Aulas');
+        const modulos = ServicoArmazenamento.getByProperty('Modulos', 'ID_Curso', this.cursoId).sort((a,b) => a.Ordem - b.Ordem);
+        const aulasCompletas = ServicoArmazenamento.getAll('Aulas');
 
         if (modulos.length === 0) {
             this.modulosContainer.innerHTML = `
@@ -125,7 +125,7 @@ class CourseBuilderController {
         const ordem = parseInt(document.getElementById('m-ordem').value);
 
         const newModulo = new Modulo(null, this.cursoId, titulo, ordem);
-        StorageService.insert('Modulos', newModulo);
+        ServicoArmazenamento.insert('Modulos', newModulo);
 
         this.formModulo.reset();
         bootstrap.Modal.getInstance(document.getElementById('moduloModal')).hide();
@@ -142,7 +142,7 @@ class CourseBuilderController {
         const url = document.getElementById('a-url').value;
 
         const newAula = new Aula(null, idModulo, titulo, tipo, url, duracao, ordem);
-        StorageService.insert('Aulas', newAula);
+        ServicoArmazenamento.insert('Aulas', newAula);
 
         this.formAula.reset();
         bootstrap.Modal.getInstance(document.getElementById('aulaModal')).hide();
@@ -150,8 +150,8 @@ class CourseBuilderController {
     }
 
     updateTotaisCurso() {
-        const modulos = StorageService.getByProperty('Modulos', 'ID_Curso', this.cursoId);
-        const aulasCompletas = StorageService.getAll('Aulas');
+        const modulos = ServicoArmazenamento.getByProperty('Modulos', 'ID_Curso', this.cursoId);
+        const aulasCompletas = ServicoArmazenamento.getAll('Aulas');
 
         let totalAulas = 0;
         let totalMinutos = 0;
@@ -165,7 +165,7 @@ class CourseBuilderController {
         const totalHoras = Math.ceil(totalMinutos / 60);
 
         // Atualizar o curso com os novos totais
-        StorageService.update('Cursos', 'ID_Curso', this.cursoId, {
+        ServicoArmazenamento.update('Cursos', 'ID_Curso', this.cursoId, {
             TotalAulas: totalAulas,
             TotalHoras: totalHoras
         });
@@ -180,5 +180,5 @@ window.prepareAulaModal = function(idModulo) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    new CourseBuilderController();
+    new MontadorCursoController();
 });

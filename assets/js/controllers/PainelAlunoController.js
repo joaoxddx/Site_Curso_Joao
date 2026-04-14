@@ -1,6 +1,6 @@
-// assets/js/controllers/DashboardController.js
+// assets/js/controllers/PainelAlunoController.js
 
-class DashboardController {
+class PainelAlunoController {
     constructor() {
         this.checkAuth();
         this.cacheDOM();
@@ -8,6 +8,7 @@ class DashboardController {
         this.loadMatriculas();
         this.loadCertificados();
         this.populateCatalogo();
+        this.loadPlano();
     }
 
     checkAuth() {
@@ -24,6 +25,7 @@ class DashboardController {
         this.matriculasContainer = document.getElementById('matriculas-container');
         this.certificadosContainer = document.getElementById('certificados-container');
         this.catalogoCursos = document.getElementById('catalogo-cursos');
+        this.planoContainer = document.getElementById('plano-container');
         this.btnLogout = document.getElementById('btn-logout');
         
         // Modal tabs behavior
@@ -45,17 +47,17 @@ class DashboardController {
         if(this.btnLogout) {
             this.btnLogout.addEventListener('click', () => {
                 sessionStorage.removeItem('currentUser');
-                window.location.href = 'login.html';
+                window.location.replace('login.html');
             });
         }
     }
 
     loadMatriculas() {
         // Encontrar as matrículas do usuário
-        const matriculas = StorageService.getByProperty('Matriculas', 'ID_Usuario', this.user.ID_Usuario);
-        const cursos = StorageService.getAll('Cursos');
-        const progressoAulas = StorageService.getByProperty('Progresso_Aulas', 'ID_Usuario', this.user.ID_Usuario);
-        const aulasCompletas = StorageService.getAll('Aulas');
+        const matriculas = ServicoArmazenamento.getByProperty('Matriculas', 'ID_Usuario', this.user.ID_Usuario);
+        const cursos = ServicoArmazenamento.getAll('Cursos');
+        const progressoAulas = ServicoArmazenamento.getByProperty('Progresso_Aulas', 'ID_Usuario', this.user.ID_Usuario);
+        const aulasCompletas = ServicoArmazenamento.getAll('Aulas');
 
         if (matriculas.length === 0) {
             this.matriculasContainer.innerHTML = `
@@ -75,7 +77,7 @@ class DashboardController {
 
             // Calcular progresso
             // 1. Pegar aulas desse curso
-            const modulosCurso = StorageService.getByProperty('Modulos', 'ID_Curso', curso.ID_Curso);
+            const modulosCurso = ServicoArmazenamento.getByProperty('Modulos', 'ID_Curso', curso.ID_Curso);
             const idsModulos = modulosCurso.map(m => String(m.ID_Modulo));
             const aulasDoCurso = aulasCompletas.filter(a => idsModulos.includes(String(a.ID_Modulo)));
             const totalAulasRel = aulasDoCurso.length;
@@ -106,7 +108,7 @@ class DashboardController {
                         </div>
                     </div>
                     <div class="card-footer bg-transparent border-0 pb-3 text-center">
-                        <a href="player.html?id=${curso.ID_Curso}" class="btn btn-primary w-100">Continuar Estudando</a>
+                        <a href="sala_aula.html?id=${curso.ID_Curso}" class="btn btn-primary w-100">Continuar Estudando</a>
                     </div>
                 </div>
             </div>`;
@@ -116,8 +118,8 @@ class DashboardController {
     }
 
     loadCertificados() {
-        const certificados = StorageService.getByProperty('Certificados', 'ID_Usuario', this.user.ID_Usuario);
-        const cursos = StorageService.getAll('Cursos');
+        const certificados = ServicoArmazenamento.getByProperty('Certificados', 'ID_Usuario', this.user.ID_Usuario);
+        const cursos = ServicoArmazenamento.getAll('Cursos');
 
         if (certificados.length === 0) {
             this.certificadosContainer.innerHTML = `
@@ -148,7 +150,7 @@ class DashboardController {
                         </div>
                     </div>
                     <div class="card-footer border-0 bg-transparent text-end pb-3 pe-4">
-                        <a href="certificate.html?id=${cert.ID_Certificado}" target="_blank" class="btn btn-sm btn-outline-light">Visualizar</a>
+                        <a href="certificado.html?id=${cert.ID_Certificado}" target="_blank" class="btn btn-sm btn-outline-light">Visualizar</a>
                     </div>
                 </div>
             </div>`;
@@ -158,8 +160,8 @@ class DashboardController {
     }
 
     populateCatalogo() {
-        const cursos = StorageService.getAll('Cursos');
-        const matriculas = StorageService.getByProperty('Matriculas', 'ID_Usuario', this.user.ID_Usuario);
+        const cursos = ServicoArmazenamento.getAll('Cursos');
+        const matriculas = ServicoArmazenamento.getByProperty('Matriculas', 'ID_Usuario', this.user.ID_Usuario);
         
         let html = '';
         cursos.forEach(c => {
@@ -171,7 +173,7 @@ class DashboardController {
                     <img src="${c.ImgUrl}" style="width: 80px; height: 50px; object-fit: cover; border-radius: 8px;" class="me-3">
                     <div>
                         <h6 class="mb-0 fw-bold">${c.Titulo}</h6>
-                        <small class="text-muted">${c.TotalAulas} aulas • Nível ${c.Nivel}</small>
+                        <small class="text-muted">${c.TotalAulas} aulas â€¢ Nível ${c.Nivel}</small>
                     </div>
                 </div>
                 <div>
@@ -185,6 +187,72 @@ class DashboardController {
         });
         this.catalogoCursos.innerHTML = html;
     }
+
+    loadPlano() {
+        if (!this.planoContainer) return;
+
+        const assinaturas = ServicoArmazenamento.getByProperty('Assinaturas', 'ID_Usuario', this.user.ID_Usuario);
+        const activeAssinaturas = assinaturas.filter(a => new Date(a.DataFim) >= new Date()).sort((a,b) => new Date(b.DataFim) - new Date(a.DataFim));
+        const currentAssinatura = activeAssinaturas.length > 0 ? activeAssinaturas[0] : null;
+
+        const planos = ServicoArmazenamento.getAll('Planos');
+        let html = '<div class="row g-4">';
+
+        if (currentAssinatura) {
+            const planoAtual = planos.find(p => String(p.ID_Plano) === String(currentAssinatura.ID_Plano));
+            if(planoAtual) {
+                html += `
+                <div class="col-12 mb-4">
+                    <div class="card card-custom border-success" style="border-width: 2px; padding: 10px;">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0 text-success"><i class="bi bi-star-fill"></i> Seu Plano Atual</h5>
+                                <span class="badge bg-success">Ativo</span>
+                            </div>
+                            <h4 class="text-white">${planoAtual.Nome}</h4>
+                            <p class="text-muted"><i class="bi bi-calendar-check"></i> Válido até: ${new Date(currentAssinatura.DataFim).toLocaleDateString()}</p>
+                            <p class="mb-0 text-white-50">${planoAtual.Descricao}</p>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }
+        } else {
+            html += `
+            <div class="col-12 mb-4">
+                <div class="alert alert-warning border-0" style="background-color: rgba(255, 193, 7, 0.1); color: #ffca2c;">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i> Você não possui uma assinatura ativa no momento.
+                </div>
+            </div>
+            `;
+        }
+
+        html += `<div class="col-12"><h5 class="fw-bold mt-2 mb-3">Opções de Upgrade</h5></div>`;
+
+        planos.forEach(p => {
+            const isCurrent = currentAssinatura && String(currentAssinatura.ID_Plano) === String(p.ID_Plano);
+            
+            html += `
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-custom h-100 ${isCurrent ? 'border-primary' : ''}">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold text-white">${p.Nome}</h5>
+                        <h3 class="my-3 text-primary-custom">R$ ${p.Preco.toFixed(2)}<span class="fs-6 text-muted fw-normal">/${p.DuracaoMeses == 1 ? 'mês' : p.DuracaoMeses + ' meses'}</span></h3>
+                        <p class="card-text text-muted small">${p.Descricao}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-4 text-center">
+                        ${isCurrent 
+                            ? `<button class="btn btn-outline-primary w-100" disabled>Plano Atual</button>`
+                            : `<a href="pagamento.html?plano=${p.ID_Plano}" class="btn btn-primary w-100">Fazer Upgrade</a>`
+                        }
+                    </div>
+                </div>
+            </div>`;
+        });
+
+        html += '</div>';
+        this.planoContainer.innerHTML = html;
+    }
 }
 
 window.simularMatricula = function(idCurso) {
@@ -194,12 +262,12 @@ window.simularMatricula = function(idCurso) {
 
     // Checar se ja tem plano ativo (Simulação simplificada: vamos apenas deixar matricular)
     const nvMatricula = new Matricula(null, user.ID_Usuario, idCurso, new Date().toISOString(), null);
-    StorageService.insert('Matriculas', nvMatricula);
+    ServicoArmazenamento.insert('Matriculas', nvMatricula);
     
     alert('Matrícula realizada com sucesso!');
     window.location.reload();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    new DashboardController();
+    new PainelAlunoController();
 });

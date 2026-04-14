@@ -1,6 +1,6 @@
-// assets/js/database/StorageService.js
+﻿// assets/js/database/ServicoArmazenamento.js
 
-class StorageService {
+class ServicoArmazenamento {
     static init() {
         const defaultTables = {
             'Usuarios': [],
@@ -109,4 +109,4 @@ class StorageService {
 }
 
 // Inicializa logo que for carregado
-StorageService.init();
+ServicoArmazenamento.init();

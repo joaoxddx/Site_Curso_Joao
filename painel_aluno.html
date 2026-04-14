@@ -6,7 +6,7 @@
     <title>Meu Aprendizado - FormaPro</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/estilo.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 </head>
 <body>
@@ -39,6 +39,9 @@
             <li class="nav-item" role="presentation">
                 <button class="nav-link bg-transparent text-muted border-0 fw-bold" data-bs-toggle="tab" data-bs-target="#certificados" type="button" role="tab">Meus Certificados</button>
             </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link bg-transparent text-muted border-0 fw-bold" data-bs-toggle="tab" data-bs-target="#meu-plano" type="button" role="tab">Meu Plano</button>
+            </li>
         </ul>
 
         <div class="tab-content">
@@ -67,6 +70,14 @@
                 </div>
             </div>
 
+            <!-- Meu Plano -->
+            <div class="tab-pane fade" id="meu-plano" role="tabpanel">
+                <h4 class="mb-4">Minha Assinatura</h4>
+                <div id="plano-container">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
         </div>
 
     </div>
@@ -88,8 +99,8 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/models/Entities.js"></script>
-    <script src="assets/js/database/StorageService.js"></script>
-    <script src="assets/js/controllers/DashboardController.js"></script>
+    <script src="assets/js/models/Entidades.js"></script>
+    <script src="assets/js/database/ServicoArmazenamento.js"></script>
+    <script src="assets/js/controllers/PainelAlunoController.js"></script>
 </body>
 </html>

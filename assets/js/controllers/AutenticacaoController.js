@@ -1,6 +1,6 @@
-// assets/js/controllers/AuthController.js
+﻿// assets/js/controllers/AutenticacaoController.js
 
-class AuthController {
+class AutenticacaoController {
     constructor() {
         this.loginForm = document.getElementById('form-login');
         this.registerForm = document.getElementById('form-register');
@@ -43,7 +43,7 @@ class AuthController {
         const senha = document.getElementById('login-senha').value;
 
         // Fetch user from simulated database
-        const users = StorageService.getByProperty('Usuarios', 'Email', email);
+        const users = ServicoArmazenamento.getByProperty('Usuarios', 'Email', email);
 
         if (users.length > 0 && users[0].SenhaHash === senha) {
             const user = users[0];
@@ -63,14 +63,14 @@ class AuthController {
         const role = document.getElementById('reg-role').value;
 
         // Validation - Check if email exists
-        const existingUser = StorageService.getByProperty('Usuarios', 'Email', email);
+        const existingUser = ServicoArmazenamento.getByProperty('Usuarios', 'Email', email);
         if (existingUser.length > 0) {
             this.showAlert('Este e-mail já está em uso.');
             return;
         }
 
         const newUser = new Usuario(null, nome, email, senha, null, role);
-        StorageService.insert('Usuarios', newUser);
+        ServicoArmazenamento.insert('Usuarios', newUser);
 
         this.showAlert('Conta criada com sucesso! Faça login para continuar.', 'success');
         
@@ -85,9 +85,9 @@ class AuthController {
 
     redirectUser(role) {
         if (role === 'admin') {
-            window.location.href = 'admin.html';
+            window.location.href = 'administracao.html';
         } else {
-            window.location.href = 'dashboard.html'; // Visão do estudante
+            window.location.href = 'painel_aluno.html'; // Visão do estudante
         }
     }
 
@@ -99,5 +99,5 @@ class AuthController {
 
 // Inicializar quando o DOM estiver pronto
 document.addEventListener('DOMContentLoaded', () => {
-    new AuthController();
+    new AutenticacaoController();
 });

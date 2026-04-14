@@ -1,0 +1,11 @@
+{
+  "name": "formapro-lab03",
+  "version": "1.0.0",
+  "description": "Plataforma de Cursos Online (LAB03)",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -o index.html"
+  },
+  "author": "",
+  "license": "ISC"
+}

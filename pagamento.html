@@ -7,7 +7,7 @@
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/estilo.css">
     <style>
         .checkout-header {
             background-color: var(--dark-card);
@@ -87,15 +87,15 @@
                     </div>
                     <h3 class="fw-bold">Pagamento Aprovado!</h3>
                     <p class="text-muted mb-4">Sua assinatura está ativa. Bem-vindo(a) à plataforma.</p>
-                    <a href="dashboard.html" class="btn btn-primary w-100">Ir para meu Dashboard</a>
+                    <a href="painel_aluno.html" class="btn btn-primary w-100">Ir para meu Dashboard</a>
                 </div>
             </div>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/models/Entities.js"></script>
-    <script src="assets/js/database/StorageService.js"></script>
+    <script src="assets/js/models/Entidades.js"></script>
+    <script src="assets/js/database/ServicoArmazenamento.js"></script>
     
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -115,7 +115,7 @@
             document.getElementById('user-greeting').innerText = `Comprador: ${currentUser.NomeCompleto}`;
 
             // Puxa o Plano
-            const planos = StorageService.getAll('Planos');
+            const planos = ServicoArmazenamento.getAll('Planos');
             const targetPlan = planos.find(p => p.ID_Plano == planId);
 
             if (!targetPlan) {
@@ -156,12 +156,12 @@
 
                 // 1. Criar Assinatura
                 const newAssinatura = new Assinatura(null, user.ID_Usuario, plan.ID_Plano, dataInicio.toISOString(), dataFim.toISOString());
-                const savedAssinatura = StorageService.insert('Assinaturas', newAssinatura);
+                const savedAssinatura = ServicoArmazenamento.insert('Assinaturas', newAssinatura);
 
                 // 2. Criar Pagamento
                 const trxId = 'TRX-' + Math.random().toString(36).substr(2, 9).toUpperCase();
                 const newPgto = new Pagamento(null, savedAssinatura.ID_Assinatura, plan.Preco, new Date().toISOString(), 'Cartão de Crédito', trxId);
-                StorageService.insert('Pagamentos', newPgto);
+                ServicoArmazenamento.insert('Pagamentos', newPgto);
 
                 // Abrir Modal de Sucesso
                 const modal = new bootstrap.Modal(document.getElementById('successModal'));

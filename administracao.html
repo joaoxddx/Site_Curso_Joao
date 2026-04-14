@@ -6,7 +6,7 @@
     <title>Painel do Administrativo - FormaPro</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/estilo.css">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 </head>
@@ -15,7 +15,7 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
         <div class="container-fluid px-4">
-            <a class="navbar-brand" href="admin.html">Forma<span>Pro</span> Admin</a>
+            <a class="navbar-brand" href="administracao.html">Forma<span>Pro</span> Admin</a>
             <div class="d-flex align-items-center">
                 <span class="text-muted me-3" id="admin-name">Olá, Admin</span>
                 <button class="btn btn-outline-danger btn-sm" id="btn-logout">Sair</button>
@@ -36,6 +36,9 @@
                     </a>
                     <a href="#trilhas-tab" class="list-group-item list-group-item-action bg-transparent text-white border-0" data-bs-toggle="list">
                         <i class="bi bi-map"></i> Trilhas
+                    </a>
+                    <a href="#usuarios-tab" class="list-group-item list-group-item-action bg-transparent text-white border-0" data-bs-toggle="list">
+                        <i class="bi bi-people"></i> Usuários & Planos
                     </a>
                 </div>
             </div>
@@ -104,6 +107,29 @@
                                     </tr>
                                 </thead>
                                 <tbody id="tbody-trilhas"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Aba Usuários & Planos -->
+                    <div class="tab-pane fade" id="usuarios-tab">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Relatório de Estudantes</h2>
+                        </div>
+                        <div class="card card-custom p-0 overflow-hidden">
+                            <table class="table table-dark table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nome do Aluno</th>
+                                        <th>E-mail</th>
+                                        <th>Plano Ativo</th>
+                                        <th>Vencimento</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-usuarios">
+                                    <!-- Preenchido via JS -->
+                                </tbody>
                             </table>
                         </div>
                     </div>
@@ -213,8 +239,8 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/models/Entities.js"></script>
-    <script src="assets/js/database/StorageService.js"></script>
-    <script src="assets/js/controllers/AdminController.js"></script>
+    <script src="assets/js/models/Entidades.js"></script>
+    <script src="assets/js/database/ServicoArmazenamento.js"></script>
+    <script src="assets/js/controllers/AdministracaoController.js"></script>
 </body>
 </html>
